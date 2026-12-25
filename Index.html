@@ -1,27 +1,117 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Task List</title>
-    <link rel="stylesheet" href="style.css?v=2">
-    <script src="app.js" defer></script>
+    <title>My Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #eaf0ff;
+            padding: 30px;
+        }
+
+        .calculator {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 350px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            background: #145be8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        #result {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
-    <main>
-        <h1>My Task List</h1>
 
-        <form id="form">
-            <label>
-                Task
-                <input id="text" maxlength="200" placeholder="Enter your task">
-            </label>
-            <button type="submit">Add</button>
-        </form>
+<div class="calculator">
+    <h2>Four Operation Calculator</h2>
 
-        <ul id="list"></ul>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
 
-        <p id="message" role="status"></p>
-    </main>
+    <br>
+
+    <button onclick="add()">+</button>
+    <button onclick="subtract()">-</button>
+    <button onclick="multiply()">*</button>
+    <button onclick="divide()">/</button>
+
+    <h3 id="result">Result:</h3>
+</div>
+
+<script>
+function getNumbers() {
+    let a = document.getElementById("num1").value;
+    let b = document.getElementById("num2").value;
+
+    if (a.trim() === "" || b.trim() === "") {
+        document.getElementById("result").innerText =
+            "Please enter both numbers!";
+        return null;
+    }
+
+    let x = Number(a);
+    let y = Number(b);
+
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        document.getElementById("result").innerText =
+            "Please enter valid numbers!";
+        return null;
+    }
+
+    return [x, y];
+}
+
+function add() {
+    let n = getNumbers();
+    if (n === null) return;
+    document.getElementById("result").innerText = "Result: " + (n[0] + n[1]);
+}
+
+function subtract() {
+    let n = getNumbers();
+    if (n === null) return;
+    document.getElementById("result").innerText = "Result: " + (n[0] - n[1]);
+}
+
+function multiply() {
+    let n = getNumbers();
+    if (n === null) return;
+    document.getElementById("result").innerText = "Result: " + (n[0] * n[1]);
+}
+
+function divide() {
+    let n = getNumbers();
+    if (n === null) return;
+
+    if (n[1] === 0) {
+        document.getElementById("result").innerText =
+            "Cannot divide by zero!";
+        return;
+    }
+
+    document.getElementById("result").innerText = "Result: " + (n[0] / n[1]);
+}
+</script>
+
 </body>
 </html>
